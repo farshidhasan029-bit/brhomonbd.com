@@ -2,9 +2,26 @@
 
 :root {
   font-family: 'Plus Jakarta Sans', 'Hind Siliguri', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  --primary-purple: #7e22ce;
+  --primary-light-purple: #faf5ff;
 }
 
-/* Custom scrollbar */
+/* Luminous Ambient Travel Background */
+body {
+  background-color: #faf8ff;
+  background-image: 
+    radial-gradient(at 10% 8%, rgba(147, 51, 234, 0.09) 0px, transparent 40%),
+    radial-gradient(at 90% 12%, rgba(99, 102, 241, 0.08) 0px, transparent 42%),
+    radial-gradient(at 50% 50%, rgba(245, 243, 255, 0.6) 0px, transparent 65%),
+    radial-gradient(at 15% 85%, rgba(13, 148, 136, 0.05) 0px, transparent 40%),
+    radial-gradient(at 88% 85%, rgba(249, 115, 22, 0.04) 0px, transparent 38%);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  background-size: cover;
+  min-height: 100vh;
+}
+
+/* Custom scrollbar in purple tint */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -13,11 +30,11 @@
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #d8b4fe;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #a855f7;
 }
 
 /* Smooth modal animations */
@@ -45,10 +62,30 @@
   scrollbar-width: none;
 }
 
-/* Subtle card hover elevation */
+/* Subtle card hover elevation with purple aura */
 .card-hover-fx {
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease;
 }
 .card-hover-fx:hover {
-  transform: translateY(-2px);
+  transform: translateY(-3px);
+  box-shadow: 0 16px 36px -6px rgba(109, 40, 217, 0.15), 0 4px 12px -2px rgba(109, 40, 217, 0.08);
+}
+
+/* Glassmorphic card surface */
+.glass-card {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(233, 213, 255, 0.7);
+}
+
+/* Purple glowing accents */
+.purple-glow {
+  box-shadow: 0 8px 24px -4px rgba(147, 51, 234, 0.25);
+}
+
+/* Premium gradient pill */
+.gradient-badge-purple {
+  background: linear-gradient(135deg, #7e22ce 0%, #6366f1 100%);
+  color: white;
 }

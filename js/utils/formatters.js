@@ -33,10 +33,10 @@ export function showToast(message, type = "success") {
   const toast = document.createElement("div");
   const bgClass =
     type === "success"
-      ? "bg-emerald-600 text-white"
+      ? "bg-purple-700 text-white shadow-lg shadow-purple-700/25"
       : type === "error"
-      ? "bg-rose-600 text-white"
-      : "bg-slate-800 text-white";
+      ? "bg-rose-600 text-white shadow-lg shadow-rose-600/25"
+      : "bg-purple-950 text-white";
 
   const icon =
     type === "success"

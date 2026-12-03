@@ -4,6 +4,28 @@ A specialized web application engineered for domestic and international traveler
 
 ---
 
+## 🔐 The Three Dedicated Login Portals
+
+Each dashboard is protected by its own specialized authentication interface with role-specific security:
+
+1. **🎒 Traveler Login & Signup (`travelerLogin.js`):**
+   - Bangladeshi mobile number / email + password.
+   - Registration tab with division selector.
+   - One-click Google sign-in simulation.
+   - **⚡ Quick Demo Login:** Logs in immediately as traveler *Farhan Karim*.
+
+2. **🧭 Tour Guide Access & Accreditation (`guideLogin.js`):**
+   - Guide license / phone number + security PIN.
+   - Accreditation application tab: allows new guides to submit NID, Police Clearance, and tribal affiliation (submits directly to Admin KYC queue).
+   - **⚡ Quick Demo Login:** Logs in immediately as verified guide *Ripon Bawm*.
+
+3. **🛡️ Admin Operations Security Login (`adminLogin.js`):**
+   - Official staff email / badge ID + Master passkey.
+   - Two-Factor Authentication (2FA) 6-digit code.
+   - **⚡ Quick Demo Login:** Logs in immediately as *System SuperAdmin*.
+
+---
+
 ## 🌟 The Three Dashboards
 
 ### 1. 🎒 Traveler Dashboard (User Experience)
@@ -26,6 +48,10 @@ A specialized web application engineered for domestic and international traveler
   * Interactive "Ask Question" modal that publishes directly to the board.
 * **Emergency SOS & Tourist Police Hub:**
   * One-tap dialers for **999**, **Bangladesh Tourist Police Central Control Room (`01320-163599`)**, regional zones, and remote Upazila health complexes.
+* **📰 Live Spot News & Tourism Updates:**
+  * Real-time official updates filtered by specific spots (**Sajek Valley, Tanguar Haor, Saint Martin's Island, Keokradong, Sundarbans, Sreemangal**).
+  * Breaking spot alerts ticker, official authority attribution (Army Convoy Command, Tourist Police, Forest Dept), and full dispatch reading modals.
+  * Direct "Live News" links from destination explorer cards.
 * **My Trips:**
   * Persistent record of booked stays and hired guides with transaction IDs.
 
@@ -55,6 +81,9 @@ A specialized web application engineered for domestic and international traveler
 * **Real-Time Emergency Advisory Broadcaster:**
   * Broadcast urgent weather warnings (cyclones, haor flash floods, hill tract landslides).
   * **Published advisories appear immediately as a live top banner across the entire web application.**
+* **📢 Spot News & Dispatch Studio:**
+  * Draft, category-tag, and publish spot-specific live news with verified authority credentials.
+  * Real-time deletion and retraction of outdated spot dispatches.
 * **Community Q&A Moderation:**
   * Supervise traveler posts and approve verified local intelligence.
 * **Recent Booking Audits:**
