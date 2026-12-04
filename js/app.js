@@ -1,6 +1,6 @@
 import { spotNewsData } from "./data/news.js";
 import { renderNavbar } from "./components/navbar.js";
-import { renderTravelerDashboard } from "./components/travelerDashboard.js?v=routes18_distinct_v3";
+import { renderTravelerDashboard } from "./components/travelerDashboard.js?v=minimal_v4";
 import { renderGuideDashboard } from "./components/guideDashboard.js";
 import { renderAdminDashboard } from "./components/adminDashboard.js";
 import { renderTravelerLogin } from "./components/auth/travelerLogin.js";

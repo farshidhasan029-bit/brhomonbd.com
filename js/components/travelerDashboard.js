@@ -19,41 +19,21 @@ export function renderTravelerDashboard(state) {
   return `
     <div class="space-y-6">
       
-      <!-- Top Seasonal Hero Banner -->
-      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#240944] via-[#36135e] to-[#160c32] text-white shadow-xl shadow-purple-950/15 border border-purple-800/40">
-        <!-- Ambient Atmospheric Glows -->
-        <div class="absolute -top-20 -right-20 w-72 h-72 bg-gradient-to-br from-amber-400/20 to-purple-600/10 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="absolute -bottom-20 -left-20 w-72 h-72 bg-gradient-to-tr from-teal-400/15 to-indigo-600/15 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
-        
-        <div class="relative z-10 px-6 py-8 sm:px-10 sm:py-12 flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div class="max-w-2xl space-y-3">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-purple-200 text-xs font-semibold tracking-wide">
-              <i class="fa-solid fa-cloud-sun-rain text-amber-300"></i>
-              <span>${t("hero_badge", currentLang)}</span>
-            </div>
-            <h1 class="text-2xl sm:text-4xl font-black tracking-tight leading-tight">
+      <!-- Top Seasonal Hero Banner (Minimal) -->
+      <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#240944] via-[#36135e] to-[#160c32] text-white shadow-md border border-purple-800/40">
+        <div class="px-5 py-5 sm:px-8 sm:py-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">
               ${t("hero_title", currentLang)}
             </h1>
-            <p class="text-sm sm:text-base text-purple-100/85 leading-relaxed font-normal">
+            <p class="text-xs sm:text-sm text-purple-200/80 max-w-2xl">
               ${t("hero_desc", currentLang)}
             </p>
           </div>
-
-          <!-- Quick Stat Chips -->
-          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
-            <div class="bg-white/10 backdrop-blur-md rounded-2xl p-3.5 border border-white/15 text-center shadow-inner">
-              <div class="text-2xl font-black text-white">${tNumber(64, currentLang)}</div>
-              <div class="text-[11px] text-purple-200 font-medium">${t("stat_districts", currentLang)}</div>
-            </div>
-            <div class="bg-white/10 backdrop-blur-md rounded-2xl p-3.5 border border-white/15 text-center shadow-inner">
-              <div class="text-2xl font-black text-amber-300">100%</div>
-              <div class="text-[11px] text-purple-200 font-medium">${t("stat_guides", currentLang)}</div>
-            </div>
-            <div class="bg-white/10 backdrop-blur-md rounded-2xl p-3.5 border border-white/15 text-center col-span-2 sm:col-span-1 shadow-inner">
-              <div class="text-2xl font-black text-teal-300">${tNumber("24/7", currentLang)}</div>
-              <div class="text-[11px] text-purple-200 font-medium">${t("stat_sos", currentLang)}</div>
-            </div>
+          <div class="flex items-center gap-3 text-xs font-semibold text-purple-200 shrink-0">
+            <span class="px-2.5 py-1 rounded-lg bg-white/10 border border-white/15">${tNumber(64, currentLang)} ${t("stat_districts", currentLang)}</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white/10 border border-white/15 text-amber-300">100% ${t("stat_guides", currentLang)}</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white/10 border border-white/15 text-teal-300">${tNumber("24/7", currentLang)} ${t("stat_sos", currentLang)}</span>
           </div>
         </div>
       </div>
@@ -214,103 +194,50 @@ function renderDestinationCard(dest, lang = "both") {
   const spotRoute = routesData.find(r => r.destinationId === dest.id || r.id === dest.id || r.id === `dhaka-to-${dest.id}`);
 
   return `
-    <div class="group bg-white/95 backdrop-blur-sm rounded-3xl overflow-hidden border border-purple-100/80 shadow-[0_4px_20px_-2px_rgba(109,40,217,0.05)] hover:shadow-[0_16px_36px_-6px_rgba(109,40,217,0.14)] hover:border-purple-300/80 transition-all duration-300 flex flex-col justify-between card-hover-fx">
+    <div class="group bg-white/95 rounded-2xl overflow-hidden border border-purple-100/80 shadow-sm hover:shadow-lg hover:border-purple-300/80 transition-all duration-300 flex flex-col justify-between card-hover-fx">
       <div>
-        <!-- Thumbnail with Badges -->
-        <div class="relative h-48 sm:h-52 w-full overflow-hidden bg-purple-50/40">
+        <!-- Thumbnail -->
+        <div class="relative h-44 w-full overflow-hidden bg-purple-50/40">
           <img 
             src="${dest.thumbnail}" 
             alt="${dest.name}" 
             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
             loading="lazy"
           />
-          <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent"></div>
           
-          <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
-            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-gradient-to-r from-purple-700 to-indigo-600 text-white shadow-sm backdrop-blur-md">
-              ${dest.seasonTag}
-            </span>
-            ${
-              dest.entryRules && (dest.entryRules.includes("Military") || dest.entryRules.includes("Police"))
-                ? `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500/90 text-white backdrop-blur-md shadow-sm">
-                    <i class="fa-solid fa-shield-halved mr-1"></i>${t("security_escorted", lang)}
-                   </span>`
-                : ""
-            }
-          </div>
+          <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-purple-700/90 text-white backdrop-blur-md">
+            ${dest.seasonTag}
+          </span>
 
-          <!-- Top-Right Distinctive Route Badge -->
-          <button 
-            data-plan-route-to="${dest.id}"
-            title="${lang === "bn" ? "রুট পরিকল্পনা দেখুন" : "View Distinctive Route Plan"}"
-            class="absolute top-3 right-3 bg-black/60 hover:bg-purple-700 text-white px-2.5 py-1 rounded-full text-[11px] font-bold backdrop-blur-md transition-all flex items-center gap-1.5 shadow-sm border border-white/20 hover:scale-105 z-10">
-            <i class="fa-solid fa-route text-amber-300 text-[10px]"></i>
-            <span>${lang === "bn" ? "রুট প্ল্যান" : lang === "en" ? "Route" : "Route / রুট"}</span>
-          </button>
-
-          <div class="absolute bottom-3 left-3 right-3 text-white">
-            <div class="flex items-baseline justify-between">
-              <div>
-                <h3 class="font-extrabold text-lg leading-snug">${tEntity(dest.name, dest.bengaliName, lang)}</h3>
-                <p class="text-xs text-purple-200 font-medium">${dest.district} • ${tDivision(dest.division, lang)}</p>
-              </div>
-              <div class="bg-black/50 backdrop-blur-md px-2 py-1 rounded-lg">
-                ${renderStarRating(dest.rating)}
-              </div>
+          <div class="absolute bottom-3 left-3 right-3 text-white flex items-end justify-between gap-2">
+            <div>
+              <h3 class="font-bold text-base leading-snug">${tEntity(dest.name, dest.bengaliName, lang)}</h3>
+              <p class="text-[11px] text-purple-200">${dest.district} • ${tDivision(dest.division, lang)}</p>
+            </div>
+            <div class="bg-black/45 backdrop-blur-md px-2 py-0.5 rounded-lg shrink-0">
+              ${renderStarRating(dest.rating)}
             </div>
           </div>
         </div>
 
-        <!-- Card Body -->
-        <div class="p-5 space-y-3.5">
-          <p class="text-xs sm:text-sm text-slate-600 line-clamp-2 leading-relaxed font-normal">
+        <!-- Card Body (Minimal) -->
+        <div class="p-4 space-y-2.5">
+          <p class="text-xs text-slate-600 line-clamp-2 leading-relaxed">
             ${dest.description}
           </p>
 
-          <!-- Checkpoint / Entry Notice Box -->
-          <div class="bg-amber-50/80 border border-amber-200/80 rounded-2xl p-3 text-xs text-amber-900 space-y-0.5">
-            <div class="font-bold flex items-center gap-1.5 mb-1 text-amber-800">
-              <i class="fa-solid fa-circle-exclamation"></i>
-              <span>${t("entry_protocol_title", lang)}</span>
-            </div>
-            <p class="text-[11px] leading-relaxed text-amber-900/90">${dest.entryRules}</p>
-          </div>
-
-          <!-- Quick Details -->
-          <div class="grid grid-cols-2 gap-2 text-xs text-slate-500 bg-purple-50/40 p-2.5 rounded-2xl border border-purple-100/60">
-            <div>
-              <span class="font-bold text-slate-700">${t("best_season", lang)}:</span>
-              <p class="text-[11px] truncate text-purple-900 font-medium">${dest.bestSeason}</p>
-            </div>
-            <div>
-              <span class="font-bold text-slate-700">${t("permit_domestic", lang)}:</span>
-              <p class="text-[11px] text-purple-900 font-medium">${dest.permitRequired ? t("permit_required", lang) : t("permit_not_required", lang)}</p>
-            </div>
-          </div>
-
-          <!-- Quick Route Preview Pill (Clickable) -->
           ${
             spotRoute
               ? `
-            <div 
+            <button 
               data-plan-route-to="${dest.id}"
-              role="button"
-              tabindex="0"
-              title="${lang === "bn" ? "ক্লিক করে পৃথক রুট দেখুন" : "Click to view distinctive route"}"
-              class="cursor-pointer group/pill p-2.5 bg-gradient-to-r from-purple-50 via-indigo-50/60 to-purple-50/80 hover:from-purple-100 hover:via-indigo-100 hover:to-purple-100 border border-purple-200/70 hover:border-purple-400 rounded-2xl flex items-center justify-between text-xs text-purple-950 transition-all shadow-xs">
-              <div class="flex items-center gap-1.5 truncate">
-                <span class="w-5 h-5 rounded-full bg-purple-700 text-white flex items-center justify-center text-[10px] shrink-0 group-hover/pill:scale-110 transition-transform">
-                  <i class="fa-solid fa-route text-[9px] text-amber-300"></i>
-                </span>
-                <span class="font-bold text-[11px] text-purple-900 truncate">
-                  ${spotRoute.origin} ➔ ${spotRoute.legs.map(l => l.mode.split(' ')[0]).join(' ➔ ')}
-                </span>
-              </div>
-              <span class="text-[10px] font-bold text-purple-700 shrink-0 bg-white px-2 py-0.5 rounded-lg border border-purple-200 shadow-xs flex items-center gap-1 group-hover/pill:bg-purple-700 group-hover/pill:text-white transition-colors">
-                <i class="fa-regular fa-clock text-[9px]"></i>
-                ${spotRoute.totalDuration}
+              class="w-full text-left px-2.5 py-1.5 bg-purple-50/70 hover:bg-purple-100/80 border border-purple-100 rounded-xl flex items-center justify-between text-[11px] text-purple-900 transition-colors">
+              <span class="font-medium truncate">
+                <i class="fa-solid fa-route text-purple-600 mr-1.5"></i>${spotRoute.origin} ➔ ${spotRoute.legs.map(l => l.mode.split(' ')[0]).join(' ➔ ')}
               </span>
-            </div>
+              <span class="font-bold text-purple-700 shrink-0 ml-2">${spotRoute.totalDuration}</span>
+            </button>
           `
               : ""
           }
@@ -318,28 +245,26 @@ function renderDestinationCard(dest, lang = "both") {
       </div>
 
       <!-- Action Footer -->
-      <div class="px-5 pb-5 pt-3 flex items-center justify-between border-t border-purple-100/70 gap-2">
+      <div class="px-4 pb-4 pt-2.5 flex items-center justify-between border-t border-purple-100/60 gap-2">
         <button 
           data-view-spot-news="${dest.id}"
-          class="px-2.5 py-1.5 rounded-xl text-xs font-bold text-purple-700 hover:text-purple-900 hover:bg-purple-50 transition-colors flex items-center gap-1">
-          <i class="fa-solid fa-newspaper text-[11px]"></i>
-          <span>${lang === "bn" ? "সংবাদ" : lang === "en" ? "Live News" : "News / সংবাদ"}</span>
+          title="${lang === "bn" ? "সংবাদ" : "Live News"}"
+          class="p-2 rounded-xl text-xs text-purple-600 hover:text-purple-900 hover:bg-purple-50 transition-colors">
+          <i class="fa-solid fa-newspaper"></i>
         </button>
 
-        <div class="flex items-center gap-1.5">
+        <div class="flex items-center gap-2">
           <button 
             data-view-spot-details="${dest.id}"
-            class="px-3 py-1.5 rounded-xl text-xs font-bold text-purple-800 hover:text-purple-950 hover:bg-purple-100/70 transition-colors flex items-center gap-1">
-            <span>${lang === "bn" ? "গাইড ও তথ্য" : lang === "en" ? "Guide & Trails" : "Guide / গাইড"}</span>
-            <i class="fa-solid fa-arrow-right text-[10px]"></i>
+            class="px-3 py-1.5 rounded-xl text-xs font-semibold text-purple-800 hover:bg-purple-50 transition-colors">
+            ${lang === "bn" ? "গাইড" : lang === "en" ? "Guide" : "Guide / গাইড"}
           </button>
 
           <button 
             data-plan-route-to="${dest.id}"
-            title="${lang === "bn" ? "রুট পরিকল্পনা দেখুন" : "View Distinctive Plan Route"}"
-            class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-purple-700 to-indigo-600 hover:from-purple-800 hover:to-indigo-700 text-white text-xs font-bold shadow-sm shadow-purple-600/25 transition-all flex items-center gap-1.5 hover:scale-[1.03]">
-            <i class="fa-solid fa-route text-amber-300 text-[11px]"></i>
-            <span>${lang === "bn" ? "রুট দেখুন" : lang === "en" ? "Plan Route" : "Routes / রুট"}</span>
+            class="px-3 py-1.5 rounded-xl bg-purple-700 hover:bg-purple-800 text-white text-xs font-semibold transition-colors flex items-center gap-1.5">
+            <i class="fa-solid fa-route text-[10px]"></i>
+            <span>${lang === "bn" ? "রুট" : lang === "en" ? "Plan Route" : "Route / রুট"}</span>
           </button>
         </div>
       </div>
