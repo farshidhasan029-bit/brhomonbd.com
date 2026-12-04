@@ -19,21 +19,31 @@ export function renderTravelerDashboard(state) {
   return `
     <div class="space-y-6">
       
-      <!-- Top Seasonal Hero Banner (Minimal) -->
-      <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#240944] via-[#36135e] to-[#160c32] text-white shadow-md border border-purple-800/40">
-        <div class="px-5 py-5 sm:px-8 sm:py-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div class="space-y-1">
-            <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">
+      <!-- Top Editorial Photographic Hero Banner (Tourism Portal Style) -->
+      <div class="relative overflow-hidden rounded-3xl bg-slate-900 text-white shadow-lg border border-slate-200/20">
+        <img 
+          src="https://images.unsplash.com/photo-1628155930542-3c7a64e2c833?auto=format&fit=crop&w=1600&q=85" 
+          alt="Bangladesh Landscape" 
+          class="absolute inset-0 w-full h-full object-cover object-center opacity-55"
+        />
+        <div class="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-900/70 to-slate-900/35"></div>
+
+        <div class="relative z-10 px-6 py-8 sm:px-10 sm:py-10 flex flex-col md:flex-row md:items-end justify-between gap-5">
+          <div class="space-y-2 max-w-2xl">
+            <span class="inline-block text-[11px] font-bold uppercase tracking-widest text-amber-300">
+              ${t("hero_badge", currentLang)}
+            </span>
+            <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight text-white">
               ${t("hero_title", currentLang)}
             </h1>
-            <p class="text-xs sm:text-sm text-purple-200/80 max-w-2xl">
+            <p class="text-xs sm:text-sm text-slate-200/90 leading-relaxed">
               ${t("hero_desc", currentLang)}
             </p>
           </div>
-          <div class="flex items-center gap-3 text-xs font-semibold text-purple-200 shrink-0">
-            <span class="px-2.5 py-1 rounded-lg bg-white/10 border border-white/15">${tNumber(64, currentLang)} ${t("stat_districts", currentLang)}</span>
-            <span class="px-2.5 py-1 rounded-lg bg-white/10 border border-white/15 text-amber-300">100% ${t("stat_guides", currentLang)}</span>
-            <span class="px-2.5 py-1 rounded-lg bg-white/10 border border-white/15 text-teal-300">${tNumber("24/7", currentLang)} ${t("stat_sos", currentLang)}</span>
+          <div class="flex items-center gap-2.5 text-xs font-semibold text-white/90 shrink-0 flex-wrap">
+            <span class="px-3 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/20">${tNumber(64, currentLang)} ${t("stat_districts", currentLang)}</span>
+            <span class="px-3 py-1.5 rounded-full bg-amber-500/25 backdrop-blur-md border border-amber-300/30 text-amber-200">100% ${t("stat_guides", currentLang)}</span>
+            <span class="px-3 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/20">${tNumber("24/7", currentLang)} ${t("stat_sos", currentLang)}</span>
           </div>
         </div>
       </div>
